@@ -1,0 +1,30 @@
+{
+  "name": "squat-analyzer",
+  "version": "1.0.0",
+  "description": "A web application that analyzes squat form using MediaPipe Pose",
+  "main": "app.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "browser-sync start --server --files \"*.html, *.css, *.js\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aanyatulasi/Squat-analyser.git"
+  },
+  "keywords": [
+    "pose-estimation",
+    "fitness",
+    "mediapipe",
+    "computer-vision"
+  ],
+  "author": "Aanya Tulasi",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/aanyatulasi/Squat-analyser/issues"
+  },
+  "homepage": "https://github.com/aanyatulasi/Squat-analyser#readme",
+  "devDependencies": {
+    "browser-sync": "^2.27.11"
+  }
+}
