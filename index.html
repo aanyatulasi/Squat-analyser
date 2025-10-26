@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pose Estimation Squat Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Pose Estimation Squat Analyzer</h1>
+        
+        <!-- Video and Canvas Container -->
+        <div class="video-wrapper">
+            <video id="input-video" playsinline></video>
+            <canvas id="output-canvas"></canvas>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button id="start-webcam" class="btn">Start Webcam</button>
+            <label for="video-upload" class="btn">
+                Upload Video
+                <input type="file" id="video-upload" accept="video/mp4,video/quicktime" style="display: none;">
+            </label>
+        </div>
+
+        <!-- Analysis Info Bar -->
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="label">Phase:</span>
+                <span id="phase" class="value">-</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Hip Angle:</span>
+                <span id="hip-angle" class="value">-°</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Knee Angle:</span>
+                <span id="knee-angle" class="value">-°</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Back Angle:</span>
+                <span id="back-angle" class="value">-°</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Reps:</span>
+                <span id="rep-count" class="value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load MediaPipe and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script>
+        // Make drawing utils globally available
+        window.drawingUtils = window;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    
+    <!-- Main application script -->
+    <script src="app.js"></script>
+    
+    <!-- Debug script to check globals -->
+    <script>
+        window.addEventListener('load', () => {
+            console.log('Window loaded. Checking for drawing utils...');
+            console.log('drawConnectors:', typeof window.drawConnectors);
+            console.log('drawLandmarks:', typeof window.drawLandmarks);
+            console.log('drawingUtils:', window.drawingUtils);
+        });
+    </script>
+</body>
+</html>

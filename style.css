@@ -1,0 +1,183 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f7fa;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin: 0 0 30px 0;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 2.2em;
+    letter-spacing: -0.5px;
+}
+
+/* Video Wrapper */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 854px;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    margin: 0 auto 25px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: transparent;
+}
+
+#input-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    z-index: 1;
+    background: transparent;
+}
+
+#output-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background-color: transparent !important;
+    pointer-events: none;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    background: #4a6cf7;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    background: #3a5ce4;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(74, 108, 247, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Info Bar */
+.info-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #f8f9ff;
+    padding: 18px 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+    justify-content: space-between;
+    border: 1px solid #e0e4f8;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+}
+
+.label {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* Aspect ratio for video container */
+.video-wrapper::before {
+    content: "";
+    display: block;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+        width: auto;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+    
+    .info-bar {
+        gap: 12px;
+        padding: 15px;
+    }
+    
+    .info-item {
+        min-width: 80px;
+    }
+    
+    .label {
+        font-size: 12px;
+    }
+    
+    .value {
+        font-size: 16px;
+    }
+    
+    .btn {
+        padding: 8px 18px;
+        font-size: 14px;
+    }
+}
+
+/* Hide file input button text */
+#video-upload {
+    display: none;
+}
